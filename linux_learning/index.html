@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111318">
+  <meta name="description" content="Linux Knowledge Archive — библиотека знаний, команд, практики и экспериментов с Linux.">
+  <title>Linux Knowledge Archive</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101216;
+      --panel: #191d24;
+      --panel-2: #202630;
+      --text: #f3f5f7;
+      --muted: #aab3bf;
+      --yellow: #ffe36e;
+      --orange: #f07842;
+      --line: #343c48;
+      --green: #8bd5a7;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 85% 0%, rgba(255,227,110,.10), transparent 34rem),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: var(--yellow); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
+    header { padding: 28px 0 18px; border-bottom: 1px solid var(--line); }
+    .topline { display:flex; align-items:center; justify-content:space-between; gap:18px; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.04em; }
+    .brand-mark { font-size: 34px; }
+    .tag { color:var(--muted); font-size:.82rem; border:1px solid var(--line); border-radius:999px; padding:5px 11px; }
+    .hero {
+      display:grid; grid-template-columns: 1.3fr .7fr; align-items:center; gap:32px;
+      padding: 64px 0 54px;
+    }
+    .eyebrow { color:var(--yellow); text-transform:uppercase; letter-spacing:.18em; font-size:.78rem; font-weight:800; }
+    h1 { font-size:clamp(2.4rem, 6vw, 4.7rem); line-height:1.02; letter-spacing:-.055em; margin:12px 0 18px; }
+    h1 span { color:var(--yellow); }
+    .lead { max-width:650px; color:var(--muted); font-size:1.1rem; }
+    .hero-penguin { display:flex; justify-content:center; align-items:center; min-height:230px; }
+    .penguin { width:190px; height:220px; position:relative; }
+    .penguin .body { position:absolute; inset:12px 20px 0; background:#f7f7f2; border:5px solid #050608; border-radius:48% 48% 43% 43%; }
+    .penguin .face { position:absolute; top:31px; left:45px; width:100px; height:104px; background:#080a0d; border-radius:50% 50% 45% 45%; }
+    .eye { position:absolute; top:38px; width:17px; height:25px; background:white; border-radius:50%; }
+    .eye.left { left:23px; } .eye.right { right:23px; }
+    .beak { position:absolute; top:83px; left:66px; width:58px; height:31px; background:var(--yellow); border:3px solid #080a0d; clip-path:polygon(0 0,100% 0,50% 100%); }
+    .belly { position:absolute; left:45px; right:45px; bottom:9px; height:95px; background:#fff; border-radius:50% 50% 42% 42%; }
+    .wing { position:absolute; top:105px; width:33px; height:85px; background:#080a0d; border-radius:60%; }
+    .wing.left { left:9px; transform:rotate(18deg); } .wing.right { right:9px; transform:rotate(-18deg); }
+    .foot { position:absolute; bottom:-2px; width:48px; height:17px; background:var(--orange); border-radius:50%; }
+    .foot.left { left:38px; } .foot.right { right:38px; }
+    .hero-note { display:inline-block; margin-top:15px; padding:8px 13px; border:1px solid var(--line); border-radius:8px; color:var(--green); font-family:ui-monospace, monospace; font-size:.88rem; }
+    nav { display:flex; flex-wrap:wrap; gap:10px; padding:0 0 26px; }
+    nav a { color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:7px 12px; font-size:.9rem; }
+    section { padding:30px 0; }
+    h2 { font-size:clamp(1.55rem, 3vw, 2rem); margin:0 0 8px; letter-spacing:-.025em; }
+    .section-intro { color:var(--muted); margin:0 0 22px; }
+    .grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px; min-height:145px; }
+    .card .icon { font-size:1.5rem; }
+    .card h3 { margin:7px 0 5px; font-size:1.05rem; }
+    .card p { color:var(--muted); margin:0; font-size:.92rem; }
+    .terminal-shell { overflow:hidden; background:#080b0f; border:1px solid #46515f; border-radius:14px; box-shadow:0 18px 50px #0005; }
+    .terminal-bar { display:flex; align-items:center; gap:7px; background:#202630; padding:12px 15px; border-bottom:1px solid #39424f; }
+    .dot { width:10px; height:10px; border-radius:50%; background:#f07842; }
+    .dot:nth-child(2) { background:#ffe36e; } .dot:nth-child(3) { background:#8bd5a7; }
+    .terminal-label { margin-left:8px; color:#c6ced8; font: .8rem ui-monospace, monospace; }
+    .terminal-frame { display:block; width:100%; height:620px; border:0; background:#090c10; }
+    .terminal-fallback { padding:10px 15px; color:var(--muted); background:#151a21; font-size:.9rem; }
+    .terminal-fallback a { font-weight:700; }
+    .codebox { position:relative; background:#080b0f; border:1px solid var(--line); border-radius:12px; padding:18px; overflow:auto; }
+    pre { margin:0; color:#dce6ef; font: .92rem/1.8 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .comment { color:#7e8997; }
+    .prompt { color:var(--green); }
+    .practice { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px; }
+    .practice ol { margin-bottom:0; }
+    .notice { border-left:3px solid var(--yellow); padding:10px 14px; color:var(--muted); background:#1b1c1d; border-radius:0 8px 8px 0; margin-top:14px; }
+    footer { border-top:1px solid var(--line); margin-top:36px; padding:25px 0 38px; color:var(--muted); text-align:center; }
+    @media (max-width:760px) {
+      .hero { grid-template-columns:1fr; padding:44px 0 28px; gap:12px; }
+      .hero-penguin { min-height:190px; }
+      .penguin { transform:scale(.82); }
+      .grid { grid-template-columns:1fr; }
+      .terminal-frame { height:560px; }
+      .tag { display:none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topline">
+      <div class="brand"><span class="brand-mark">🐧</span><span>LINUX KNOWLEDGE ARCHIVE</span></div>
+      <span class="tag">LEARN · EXPLORE · BUILD</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Personal Linux learning library</div>
+        <h1>Linux <span>Knowledge</span> Archive</h1>
+        <p class="lead">Архив литературы, заметок и практических экспериментов с Linux. От первых команд терминала до сетей, Bash-автоматизации и информационной безопасности.</p>
+        <div class="hero-note">user@knowledge-archive:~$ start-learning</div>
+      </div>
+      <div class="hero-penguin" aria-label="Пингвин — символ Linux">
+        <div class="penguin" role="img" aria-label="Стилизованный пингвин">
+          <div class="body"></div><div class="belly"></div><div class="face"><i class="eye left"></i><i class="eye right"></i></div>
+          <div class="beak"></div><div class="wing left"></div><div class="wing right"></div>
+          <div class="foot left"></div><div class="foot right"></div>
+        </div>
+      </div>
+    </div>
+
+    <nav aria-label="Навигация по странице">
+      <a href="#archive">Разделы архива</a>
+      <a href="#terminal">Живой терминал</a>
+      <a href="#commands">Первые команды</a>
+      <a href="#practice">Практика</a>
+    </nav>
+
+    <section id="archive">
+      <h2>🧭 Навигация по архиву</h2>
+      <p class="section-intro">Тематические полки библиотеки. Добавляй сюда ссылки на свои Markdown-конспекты, книги и лабораторные работы.</p>
+      <div class="grid">
+        <article class="card"><div class="icon">🐧</div><h3>Linux Basics</h3><p>Архитектура Linux, файловая система, пользователи и права доступа.</p></article>
+        <article class="card"><div class="icon">⌨️</div><h3>Terminal & CLI</h3><p>Командная строка, работа с файлами, процессы и системные утилиты.</p></article>
+        <article class="card"><div class="icon">🛠️</div><h3>Bash & Scripting</h3><p>Bash, скрипты и автоматизация повседневных задач.</p></article>
+        <article class="card"><div class="icon">🌐</div><h3>Networking</h3><p>TCP/IP, DNS, SSH и диагностика сетевых подключений.</p></article>
+        <article class="card"><div class="icon">🔐</div><h3>Security</h3><p>Основы информационной безопасности и безопасная настройка систем.</p></article>
+        <article class="card"><div class="icon">🧪</div><h3>Practice Lab</h3><p>Лабораторные работы, эксперименты, шпаргалки и разбор ошибок.</p></article>
+        <article class="card"><div class="icon">📚</div><h3>Books & Resources</h3><p>Книги, официальная документация, статьи и полезные ссылки.</p></article>
+      </div>
+    </section>
+
+    <section id="terminal">
+      <h2>💻 Попробуй Linux прямо в браузере</h2>
+      <p class="section-intro">Запусти временный сервер и практикуйся в настоящем терминале, не устанавливая Linux на свой компьютер.</p>
+      <div class="terminal-shell">
+        <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-label">live-terminal — cli.h2.nexus</span></div>
+        <iframe
+          class="terminal-frame"
+          src="https://cli.h2.nexus"
+          title="Интерактивный Linux-терминал от h2.nexus"
+          loading="lazy"
+          allow="clipboard-read; clipboard-write"
+          referrerpolicy="strict-origin-when-cross-origin">
+        </iframe>
+        <div class="terminal-fallback">
+          Если терминал не загрузился, <a href="https://cli.h2.nexus" target="_blank" rel="noopener noreferrer">открой его отдельно в новой вкладке ↗</a>.
+        </div>
+      </div>
+      <div class="notice">Сессия на внешнем сервисе временная. Не вводи пароли, токены, личные данные или команды для доступа к своим реальным системам. Содержимое среды может быть удалено после завершения сессии.</div>
+    </section>
+
+    <section id="commands">
+      <h2>⌨️ Первые команды</h2>
+      <p class="section-intro">Небольшая стартовая шпаргалка. Вводи команды по одной и наблюдай за результатом.</p>
+      <div class="codebox"><pre><span class="comment"># Где я нахожусь?</span>
+<span class="prompt">$</span> pwd
+
+<span class="comment"># Посмотреть содержимое папки, включая скрытые файлы</span>
+<span class="prompt">$</span> ls -lah
+
+<span class="comment"># Узнать имя текущего пользователя</span>
+<span class="prompt">$</span> whoami
+
+<span class="comment"># Получить информацию о ядре и системе</span>
+<span class="prompt">$</span> uname -a
+
+<span class="comment"># Посмотреть свободное место на дисках</span>
+<span class="prompt">$</span> df -h
+
+<span class="comment"># Посмотреть использование оперативной памяти</span>
+<span class="prompt">$</span> free -h
+
+<span class="comment"># Посмотреть историю команд</span>
+<span class="prompt">$</span> history</pre></div>
+    </section>
+
+    <section id="practice">
+      <h2>🧪 Мини-лаборатория</h2>
+      <div class="practice">
+        <ol>
+          <li>Выполни <code>pwd</code> и определи текущую директорию.</li>
+          <li>Используй <code>ls -lah</code>, чтобы увидеть скрытые файлы.</li>
+          <li>Выполни <code>whoami</code> и <code>uname -a</code>.</li>
+          <li>Сравни <code>df -h</code> и <code>free -h</code>: первая команда показывает место на файловых системах, вторая — использование оперативной памяти.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <h2>🐧 Принцип архива</h2>
+      <div class="codebox"><pre><span class="prompt">LEARN</span>  →  EXPLORE  →  TEST  →  UNDERSTAND  →  AUTOMATE</pre></div>
+      <p class="section-intro" style="margin-top:16px">Linux лучше изучать не только по книгам, но и на практике: читать документацию, проверять команды, разбирать ошибки и сохранять полезные решения. Этот архив — живая база знаний, которая будет расти вместе с проектами и опытом.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">🐧 <strong>Keep learning. Keep exploring.</strong><br>Linux Knowledge Archive</div>
+  </footer>
+</body>
+</html>
