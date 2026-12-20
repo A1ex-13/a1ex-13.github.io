@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101216"><meta name="description" content="Bash помогает объединять команды в сценарии, автоматизировать повторяющиеся задачи и создавать небольшие инструменты для администрирования.">
+<title>🛠️ Bash & Scripting — Linux Knowledge Archive</title><style>
+:root{color-scheme:dark;--bg:#101216;--panel:#191d24;--text:#f3f5f7;--muted:#aab3bf;--yellow:#ffe36e;--green:#8bd5a7;--line:#343c48}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% 0%,rgba(255,227,110,.08),transparent 34rem),var(--bg);color:var(--text);font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--yellow);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(920px,calc(100% - 36px));margin:auto}
+header{border-bottom:1px solid var(--line);padding:20px 0}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.04em}.links{display:flex;gap:10px;flex-wrap:wrap}.links a{padding:7px 12px;border:1px solid var(--line);border-radius:8px;color:var(--text);background:var(--panel);font-size:.9rem}
+main{padding:48px 0 30px}.eyebrow{color:var(--yellow);font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.08;letter-spacing:-.04em;margin:10px 0 14px}h2{font-size:1.45rem;margin:30px 0 10px}
+.lead{font-size:1.1rem;color:var(--muted);max-width:760px}.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card h3{margin:4px 0 6px}.muted{color:var(--muted)}
+pre{overflow:auto;background:#080b0f;border:1px solid var(--line);border-radius:12px;padding:18px;color:#dce6ef;font:.92rem/1.8 ui-monospace,Menlo,Consolas,monospace}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--green)}li{margin:7px 0}.terminal{width:100%;height:600px;border:1px solid var(--line);border-radius:12px;background:#080b0f}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 34px;text-align:center;color:var(--muted);font-size:.9rem}
+@media(max-width:600px){main{padding-top:32px}.terminal{height:540px}}
+</style></head>
+<body>
+<header><div class="wrap top"><div class="brand">🐧 LINUX KNOWLEDGE ARCHIVE</div>
+<nav class="links" aria-label="Навигация">
+<a href="https://a1ex-13.github.io/">← На главную сайта</a>
+<a href="index.html">← В архив</a>
+</nav></div></header>
+<main class="wrap"><div class="eyebrow">Automation workshop / 05</div><h1>🛠️ Bash & Scripting</h1>
+<p class="lead">Bash помогает объединять команды в сценарии, автоматизировать повторяющиеся задачи и создавать небольшие инструменты для администрирования.</p>
+<h2>⚙️ Первый Bash-скрипт</h2><pre>#!/usr/bin/env bash
+set -euo pipefail
+
+echo "Hello, Linux!"
+echo "Пользователь: $(whoami)"
+echo "Текущая директория: $(pwd)"
+echo "Дата: $(date)"</pre>
+<p>Сохрани код в <code>hello.sh</code>, затем сделай его исполняемым и запусти:</p><pre>chmod +x hello.sh
+./hello.sh</pre>
+<h2>🧰 Полезные конструкции</h2><pre># Переменная
+NAME="Linux"
+echo "$NAME"
+
+# Условие
+if [ -d "$HOME" ]; then
+  echo "Домашняя директория существует"
+fi
+
+# Цикл
+for item in *.log; do
+  [ -e "$item" ] || continue
+  echo "$item"
+done</pre>
+<div class="panel">Практика: напиши скрипт, который выводит дату, имя пользователя, загрузку диска и объём свободной памяти.</div></main>
+<footer><div class="wrap">🐧 Linux Knowledge Archive<br>
+<a href="index.html">Вернуться к разделам архива</a> ·
+<a href="https://a1ex-13.github.io/">Главная сайта</a><br>
+Сделано под влиянием <a href="https://t.me/linux_cu" target="_blank" rel="noopener">@linux_cu</a>
+</div></footer></body></html>
